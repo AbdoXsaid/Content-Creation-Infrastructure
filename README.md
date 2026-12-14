@@ -114,8 +114,17 @@ MoviePy عنده مشكلة معروفة في رسم العربي — بيقص �
 ```bash
 git clone <رابط-المستودع>
 cd Content-Creation-Infrastructure
-bash Workflows/00_setup.sh          # يثبّت كل حاجة
+
+# أدوات الوكلاء (برمجة + تصميم + فيديو + صوت + وجوه + مستندات) — أمر واحد:
+bash Tools/install-agent-toolkit.sh --verify
+source ~/.agent-toolkit/env.sh
+
+# أدوات الميديا التقيلة (torch) — اختياري:
+bash Workflows/00_setup.sh
+
 bash Workflows/03_reel_from_script.sh "نص السكريبت بتاعك"
 ```
+
+دليل الأدوات كامل لكل وكيل: [`TOOLS.md`](TOOLS.md).
 
 شوف `Workflows/README.md` لبقية الوصفات.
