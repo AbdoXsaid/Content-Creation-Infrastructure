@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+venvs/
+
+# models and media — too big for a repo
+*.pth
+*.onnx
+*.pkl
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.png
+*.jpg
+!docs/**/*.png
+
+# local scratch
+work/
+out/
+tmp/
+*.log
+
+# secrets — never commit these
+.env
+*.token
+cookies.txt
+*.key
