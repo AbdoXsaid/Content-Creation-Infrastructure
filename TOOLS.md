@@ -246,15 +246,21 @@ python ~/.agent-toolkit/bin/mcp-probe.py npx -y @upstash/context7-mcp
 
 فيه: سكربت التنصيب، سكربت الفحص، `TOOLS.md`، وأرشيف zip لكل مستودع من التسعة.
 
+**الأرشيفات الكبيرة مقسومة أجزاء 20 ميجا** (`name.zip.part-00`, `part-01`…) لأن درايف بيرفض أي ملف أكبر من 25 ميجا في الرفع البرمجي. سكربت `restore-vendor-archives.sh` بيجمّعها.
+
 **إزاي وكيل ينصّب من الدرايف بدل النت:**
 
 ```bash
-# ١. نزّل الفولدر (أو الأرشيفات اللي محتاجها بس) في مجلد واحد
-# ٢. شغّل:
-bash install-agent-toolkit.sh --vendor-archives ./zips --verify
+# ١. نزّل فولدر «أدوات الوكلاء» من درايف لمجلد واحد
+# ٢. جمّع الأجزاء وفكها:
+bash Tools/restore-vendor-archives.sh ~/Downloads/ادوات-الوكلاء
+# ٣. نزّل الأدوات نفسها من الأرشيف المحلي:
+bash Tools/install-agent-toolkit.sh --vendor-archives ~/.agent-toolkit/vendor-archives --verify
 ```
 
 الفرق الوحيد إن المستودعات بتتفك من الـ zip بدل `git clone`. باقي الأدوات (بايثون ونود) لسه محتاجة شبكة أول مرة.
+
+**ملفات الفولدر:** `install-agent-toolkit.sh` · `verify-toolkit.sh` · `mcp-probe.py` · `restore-vendor-archives.sh` · `TOOLS.md` · أرشيف zip لكل مستودع (بعضها مقسوم أجزاء).
 
 ---
 
